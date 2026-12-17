@@ -7,3 +7,7 @@ class ErrorDistribucion(Exception):
 
 class ParametrosInvalidos(ErrorDistribucion):
     """Un parámetro de ejecución está fuera de rango o tiene un tipo incorrecto."""
+
+
+class ConfiguracionInvalida(ErrorDistribucion):
+    """El archivo del caso no existe, no es JSON o su contenido no es coherente."""
