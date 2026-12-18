@@ -1,0 +1,3 @@
+# La aplicación solo usa la biblioteca estándar de Python (3.11 o superior).
+# Dependencias para ejecutar las pruebas automatizadas:
+pytest==9.0.3
