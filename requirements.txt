@@ -1,3 +1,6 @@
-# La aplicación solo usa la biblioteca estándar de Python (3.11 o superior).
-# Dependencias para ejecutar las pruebas automatizadas:
+# La aplicación principal (consola y GUI Tkinter) solo usa la biblioteca estándar de Python (3.11+).
+# Dependencias fijadas para pruebas, cobertura y análisis de calidad/seguridad (CI / SonarCloud):
 pytest==9.0.3
+pytest-cov==6.1.1
+ruff==0.11.6
+bandit==1.8.3

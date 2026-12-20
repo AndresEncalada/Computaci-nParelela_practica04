@@ -5,3 +5,8 @@ __pycache__/
 venv/
 .vscode/
 .idea/
+
+# Cobertura de pruebas
+.coverage
+.coverage.*
+coverage.xml

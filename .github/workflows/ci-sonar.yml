@@ -1,0 +1,47 @@
+name: CI & SonarCloud
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  calidad-y-pruebas:
+    name: Pruebas, seguridad y SonarCloud
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias de pruebas y seguridad
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Análisis de estilo y calidad (Ruff)
+        run: ruff check distribucion tests
+
+      - name: Análisis de vulnerabilidades (Bandit)
+        run: bandit -r distribucion -ll
+
+      - name: Ejecutar pruebas con cobertura
+        run: pytest --cov=distribucion --cov-report=xml --cov-report=term-missing
+
+      - name: Escaneo en SonarCloud
+        if: ${{ secrets.SONAR_TOKEN != '' }}
+        uses: SonarSource/sonarcloud-github-action@v4
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
