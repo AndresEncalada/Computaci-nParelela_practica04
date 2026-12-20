@@ -36,7 +36,8 @@ se pase la hora límite. Las horas se manejan como minutos desde las 00:00 (08:0
 | Resultados | `acumulador.py` | `Acumulador`, `Indicadores` |
 | Coordinación secuencial | `secuencial.py` | `EjecutorSecuencial` |
 | Coordinación multiproceso | `multiproceso.py`, `trabajador.py`, `mensajes.py` | `CoordinadorMultiproceso`, `Progreso`, `trabajador()`, `Lote`, `ResultadoLote`, `ErrorTrabajador`, `SalidaTrabajador` |
-| Presentación | `consola.py` | `main()` |
+| Presentación (consola) | `consola.py` | `main()` |
+| Presentación (GUI MVP) | `gui/controlador.py`, `gui/comparador.py`, `gui/experimentos.py`, `gui/ventana.py`, `gui/paneles/` | `ControladorGUI`, `ComparadorEjecuciones`, `VentanaPrincipal`, paneles `ttk` |
 | Comunes | `estado.py`, `errores.py` | `EstadoEjecucion`, `ErrorDistribucion` y derivadas |
 
 - **Configuración y parámetros** son inmutables y se validan al crearse. Los datos

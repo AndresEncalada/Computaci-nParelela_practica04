@@ -43,6 +43,16 @@ pip install -r requirements.txt
 
 Desde la raíz del repositorio:
 
+### Interfaz gráfica (Tkinter / ttk)
+
+```bash
+python -m distribucion.gui
+```
+
+Desde la ventana se pueden configurar los parámetros permitidos (sección 6), ejecutar en modo secuencial o multiproceso sin congelar la interfaz, cancelar cooperativamente, comparar tiempos y ejecutar la batería de **18 experimentos** exportando el CSV a `resultados/experimentos_18_ejecuciones.csv`.
+
+### Modo consola
+
 ```bash
 python -m distribucion.consola                         # ambos modos con los valores del JSON
 python -m distribucion.consola --modo secuencial
@@ -108,9 +118,21 @@ distribucion/
   estado.py                estados de una ejecución
   errores.py               excepciones de la aplicación
   consola.py               ejecución desde la terminal
+  gui/                     interfaz gráfica responsiva (MVP), comparador y experimentos CSV
+.github/workflows/         CI con pruebas, cobertura, Ruff, Bandit y SonarCloud
+sonar-project.properties   configuración de SonarCloud
 docs/arquitectura.md       diseño, flujo entre procesos y decisiones
 tests/                     pruebas automatizadas
 ```
+
+## Integración con SonarCloud (GitHub)
+
+El repositorio incluye `sonar-project.properties` y `.github/workflows/ci-sonar.yml`. Para activar el análisis automático en cada `push` o `pull_request`:
+
+1. Inicia sesión en [sonarcloud.io](https://sonarcloud.io) con tu cuenta de GitHub e importa este repositorio.
+2. Verifica que `sonar.projectKey` y `sonar.organization` en `sonar-project.properties` coincidan con los de tu proyecto en SonarCloud.
+3. En GitHub, ve a **Settings → Secrets and variables → Actions** y agrega el secreto `SONAR_TOKEN` con el token generado en SonarCloud.
+4. En SonarCloud, desactiva **Automatic Analysis** (Administration → Analysis Method) para usar el análisis basado en GitHub Actions con cobertura (`coverage.xml`).
 
 ## Estado del proyecto
 
@@ -119,8 +141,10 @@ tests/                     pruebas automatizadas
 - [x] Ejecución secuencial por bloques
 - [x] Ejecución multiproceso con cancelación, manejo de errores y cierre
 - [x] Ejecución desde la terminal
-- [x] Validaciones 1, 2 y 3
-- [ ] Interfaz gráfica
-- [ ] Experimentos de rendimiento (18 ejecuciones) y CSV de resultados
+- [x] Interfaz gráfica responsiva (Tkinter/ttk, patrón MVP)
+- [x] Validaciones 1, 2, 3 y 4 (incluido cierre seguro con trabajadores activos)
+- [x] Módulo de experimentos (18 ejecuciones) y exportación a CSV
+- [x] Pipeline CI con Ruff, Bandit, cobertura y SonarCloud
+- [ ] Ejecutar las 18 corridas en el equipo final, tomar capturas de la GUI y redactar el informe PDF
 
 El diseño interno está descrito en [docs/arquitectura.md](docs/arquitectura.md).
